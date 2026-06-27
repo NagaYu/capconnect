@@ -1,0 +1,45 @@
+# ===========================================================================
+# CapConnect — docker-compose for local / single-host deployment
+# Usage:  cp .env.example .env  &&  docker compose up --build
+# ===========================================================================
+
+services:
+  capconnect:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    image: capconnect:latest
+    container_name: capconnect
+    restart: unless-stopped
+    # Secrets are read from the .env file (never baked into the image).
+    env_file:
+      - .env
+    environment:
+      # Bind inside the container; override the published port via .env if needed.
+      PORT: ${PORT:-3000}
+      NODE_ENV: production
+    ports:
+      - "${PORT:-3000}:${PORT:-3000}"
+    healthcheck:
+      test:
+        - CMD
+        - node
+        - -e
+        - "require('http').get('http://127.0.0.1:'+(process.env.PORT||3000)+'/healthz',r=>process.exit(r.statusCode===200?0:1)).on('error',()=>process.exit(1))"
+      interval: 30s
+      timeout: 3s
+      retries: 3
+      start_period: 5s
+    # Harden the runtime: read-only root FS, no new privileges, dropped caps.
+    read_only: true
+    security_opt:
+      - no-new-privileges:true
+    cap_drop:
+      - ALL
+    tmpfs:
+      - /tmp
+    logging:
+      driver: json-file
+      options:
+        max-size: "10m"
+        max-file: "3"

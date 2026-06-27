@@ -1,0 +1,60 @@
+# ---------------------------------------------------------------------------
+# CapConnect .gitignore
+# Privacy-first defaults: never let secrets or customer data into version control.
+# ---------------------------------------------------------------------------
+
+# Dependencies
+node_modules/
+.pnp/
+.pnp.js
+.yarn/
+
+# Build output
+dist/
+build/
+*.tsbuildinfo
+
+# Environment & secrets (NEVER commit)
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.crt
+service-account*.json
+google-ads.yaml
+
+# Customer data / test fixtures (PII — must never be committed)
+*.csv
+*.tsv
+*.parquet
+*.ndjson
+/data/
+/fixtures/
+/samples/
+
+# Logs
+logs/
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+
+# Coverage & test artifacts
+coverage/
+.nyc_output/
+
+# Editor / OS cruft
+.claude/
+.vscode/
+.idea/
+*.swp
+*.swo
+.DS_Store
+Thumbs.db
+
+# Runtime
+*.pid
+*.seed
+*.pid.lock
