@@ -585,7 +585,7 @@ export function createApp(config: AppConfig): Express {
  * Bootstrap
  * ========================================================================== */
 
-function main(): void {
+export function runServer(): void {
   let config: AppConfig;
   try {
     config = loadConfig();
@@ -625,5 +625,5 @@ function main(): void {
 
 // Only auto-start when executed directly (so the app can be imported in tests).
 if (require.main === module) {
-  main();
+  runServer();
 }

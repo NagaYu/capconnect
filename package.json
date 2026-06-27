@@ -3,10 +3,32 @@
   "version": "1.0.0",
   "description": "CapConnect — a privacy-first, zero-knowledge data connector that cleans, hashes (SHA-256) and forwards first-party customer data to Meta Conversions API and Google Ads Enhanced Conversions. No PII is ever persisted to disk.",
   "license": "BSL-1.1",
-  "author": "CapConnect Contributors",
+  "author": "NagaYu",
   "main": "dist/server.js",
+  "types": "dist/server.d.ts",
+  "bin": {
+    "capconnect": "bin/capconnect.js"
+  },
+  "files": [
+    "dist",
+    "bin",
+    ".env.example",
+    "LICENSE",
+    "README.md"
+  ],
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/NagaYu/capconnect.git"
+  },
+  "homepage": "https://github.com/NagaYu/capconnect#readme",
+  "bugs": {
+    "url": "https://github.com/NagaYu/capconnect/issues"
+  },
   "engines": {
     "node": ">=18.0.0"
+  },
+  "publishConfig": {
+    "access": "public"
   },
   "scripts": {
     "build": "tsc -p tsconfig.json",
@@ -19,7 +41,8 @@
     "test": "vitest run",
     "test:watch": "vitest",
     "test:coverage": "vitest run --coverage",
-    "ci": "npm run typecheck && npm run lint && npm run build && npm run test"
+    "ci": "npm run typecheck && npm run lint && npm run build && npm run test",
+    "prepublishOnly": "npm run clean && npm run build"
   },
   "keywords": [
     "conversions-api",
